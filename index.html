@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDT OJT Log Checker | QualityNDT</title>
+  <link rel="stylesheet" href="src/style.css">
+  <meta name="referrer" content="no-referrer">
+  <script defer src="src/ledger.js"></script>
+  <script defer src="src/worksheet.js"></script>
+</head>
+<body>
+<main id="sheet">
+  <div class="mast">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="36" height="36" rx="8" fill="#115c46"/>
+        <path d="M10 11h18M10 17h12M10 23h6M20 24l3 3 6-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg> QualityNDT</div>
+    <a href="https://quality-ndt.com/pages/ndt-training-hours#ojt-log" target="_blank" rel="noopener noreferrer">Training hours planner <span aria-hidden="true">↗</span></a>
+  </div>
+  <noscript>Enable JavaScript to check a log. The worksheet runs on this device.</noscript>
+  <header>
+    <div>
+      <h1>NDT OJT Log Checker</h1>
+      <p>Check on-the-job training hours for a single trainee before supervisor review.</p>
+    </div>
+    <div class="actions">
+      <button id="blank">Print blank sheet</button>
+      <button id="reset">Reset log</button>
+    </div>
+  </header>
+  <p class="privacy"><strong>Offline worksheet</strong> Leave out names, employer details and job IDs. Print your review before reloading. Entries stay in memory only.</p>
+  <div class="work">
+    <section class="input" aria-label="Log entries">
+      <nav aria-label="Enter hours">
+        <button id="single" aria-pressed="true">One entry</button>
+        <button id="batch" aria-pressed="false">Paste rows</button>
+      </nav>
+      <div id="entry">
+        <div class="fields">
+          <label class="date">Date<input id="date" placeholder="MM/DD/YYYY" autocomplete="off" spellcheck="false"></label>
+          <label id="method-field">Method</label>
+          <p>US, European and ISO dates work. The checker will ask if the order is unclear.</p>
+          <label>Start<input id="start" placeholder="08:00" autocomplete="off"></label>
+          <label>End<input id="end" placeholder="10:30" autocomplete="off"></label>
+          <label>Hours<input id="duration" placeholder="2.5" inputmode="decimal" autocomplete="off"></label>
+          <p>Use 24-hour times or decimal hours. Split an overnight shift at 24:00 and start the next day at 00:00.</p>
+          <label class="wide">Activity<input id="activity" placeholder="Thickness practice" autocomplete="off" spellcheck="false"></label>
+          <label class="wide" id="status-field">Supervisor confirmation</label>
+        </div>
+        <div class="actions">
+          <button id="save" class="primary">Add entry</button>
+          <button id="cancel" hidden>Cancel edit</button>
+        </div>
+      </div>
+      <div id="paste" hidden>
+        <label for="raw">Paste seven columns in this order</label>
+        <p>Date, method, start, end, hours, activity, status</p>
+        <textarea id="raw" rows="6" autocomplete="off" spellcheck="false" placeholder="2026-03-16,UT,08:00,10:30,,Thickness practice,pending"></textarea>
+        <p>Use tabs, commas or semicolons. Leave unused cells empty. Use confirmed or pending for status. Keep each entry on one line.</p>
+        <p>Each paste accepts up to 100 rows and 32 KB. Keep activities under 81 characters. <a href="examples/fictional-log.csv" download>Download the sample CSV</a></p>
+        <button class="primary" id="import">Check rows</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+    <section class="summary" aria-labelledby="heading">
+      <div class="top"><h2 id="heading">Hours by method</h2><button id="print" disabled>Print review</button></div>
+      <p id="notice" role="status"></p>
+      <div id="totals"></div>
+      <div id="empty">
+        <div class="sample" aria-hidden="true"><span>UT</span><strong>4 h</strong><span>MT</span><strong>Check rows 3 and 4</strong></div>
+        <h3>Try a sample log</h3>
+        <p>Two UT shifts add up to four hours. Compare two matching MT entries, then exclude the extra row to see the corrected total.</p>
+        <button id="example">Load fictional example</button>
+      </div>
+      <p class="note">Mark hours as confirmed only after your supervisor verifies them. Your employer decides which hours count under its written practice.</p>
+    </section>
+  </div>
+  <section id="details" hidden>
+    <h2>Review entries</h2>
+    <p>Logged hours include pending and flagged entries. Check flagged rows against the original log. Excluded rows stay visible and do not count toward the total.</p>
+    <div id="records"></div>
+  </section>
+  <footer>
+    <a href="https://quality-ndt.com/pages/ndt-tools" target="_blank" rel="noopener noreferrer">More free NDT tools <span aria-hidden="true">↗</span></a>
+    <p>This worksheet cannot sign records or determine certification. Use the original evidence for review.</p>
+  </footer>
+</main>
+<article id="paper"></article>
+
+</body>
+</html>
